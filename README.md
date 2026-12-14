@@ -2,6 +2,28 @@
 
 Claude Code 终端里的动态小助手：一个 11 行高的 ASCII 小人站在提示框右下角，随 Claude 的状态换动作，头发、眼睛、衣服是流动的渐变色。
 
+## English
+
+**muse-buddy** is a Claude Code plugin that renders a live, 11-line ASCII companion in your terminal. It reacts to what the agent is doing — breathing and blinking while idle, spinning a question mark while thinking, swinging a hammer when a tool runs, crying when something fails, and jumping when the turn completes. Hair, eyes and shirt are animated truecolor gradients.
+
+What it adds to a Claude Code session:
+
+- **Task panel** — the agent's todo list (`✔ done / ▶ running / ○ todo`) sits to the left of the character. It ships its own `mcp__muse-buddy__tasks` tool, so it works even without `TodoWrite` / `TaskCreate`, and it understands both built-ins.
+- **Completion guard** — before the agent ends a turn it re-reads the real task state; unfinished items are pushed back (max 3 reminders per message, so it cannot loop).
+- **Sub-agent tracking** — every spawned sub-agent gets its own `◆ sub-agent: …` line with its own nested checklist, tracked separately from the main list and guarded the same way.
+- **Dev guard** — after the agent edits files, your project's check command (`.claude/muse-buddy.json`) runs; failures are sent back to the agent.
+- **Dangerous-command block** — force push, `git reset --hard`, `rm -rf`, `DROP TABLE`, reads of `.env*` / private keys are refused and handed back to you.
+- **Usage meter** — context %, session cost, and the 5-hour / weekly subscription windows with local reset times, turning orange at 80% and red at 90%.
+- **Long-task notification** — replies that take over 60 s end with a native desktop notification (PowerShell toast on Windows, `osascript` on macOS, `notify-send` on Linux).
+
+Install (inside Claude Code):
+
+```
+/plugin install muse-buddy --marketplace ykwylyyyn/muse-buddy
+```
+
+Rendering is local and costs no tokens; only the guard reminders enter the conversation. A truecolor terminal is required for the gradients.
+
 | 状态 | 动作 |
 |---|---|
 | 空闲 | 呼吸摆臂、眨眼 |
